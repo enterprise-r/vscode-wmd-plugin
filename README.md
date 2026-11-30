@@ -1,3 +1,8 @@
+This repository is public. Anyone working here, human or bot, follows
+the stricter public-repository rule at `r/docs/system/git.md`. Internal
+details are referenced only as R-Sys paths, never as private URLs and
+never by copying their contents.
+
 <p align="center">
   <img src="images/icon.png" width="96" alt="Workcard icon">
 </p>
@@ -66,7 +71,7 @@ code --install-extension wmd-*.vsix
 4. After editing `media/`, run **Developer: Reload Window** in the second window.
    Requires Node.js.
 
-`media/palette.css` is copied unedited from project-branding by
+`media/palette.css` is copied unedited from `r/projects/branding` by
 `scripts/vendor-palette.sh` (`main` by default). `media/vendor/highlight.js` is
 highlight.js core and JSON, bundled by `scripts/vendor-highlight.sh` (latest 11.x by default).
 
