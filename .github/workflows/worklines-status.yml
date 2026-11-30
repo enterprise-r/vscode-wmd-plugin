@@ -1,0 +1,13 @@
+name: Worklines status
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review, converted_to_draft]
+
+permissions: {}
+
+jobs:
+  sync:
+    uses: enterprise-r/.github/.github/workflows/worklines-status.yml@main
+    secrets:
+      token: ${{ secrets.WORKLINES_TOKEN }}
