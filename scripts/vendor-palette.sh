@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copies the Enterprise-R palette of project-branding into media/palette.css,
+# Copies the Enterprise-R palette of media-project-branding into media/palette.css,
 # unedited. Only the palette: the preview uses none of Dark-R's fonts,
 # elements or r- classes, and the W menu follows the IDE.
 #
@@ -10,7 +10,7 @@
 set -euo pipefail
 
 branch=${1:-main}
-repo=https://github.com/enterprise-r/project-branding.git
+repo=https://github.com/enterprise-r/media-project-branding.git
 here=$(cd "$(dirname "$0")/.." && pwd)
 out=$here/media/palette.css
 tmp=$(mktemp -d)
@@ -22,4 +22,4 @@ git -C "$tmp" checkout -q FETCH_HEAD
 commit=$(git -C "$tmp" rev-parse HEAD)
 
 cp "$tmp/palette/palette.css" "$out"
-echo "Vendor the palette from project-branding $branch at ${commit:0:7}"
+echo "Vendor the palette from media-project-branding $branch at ${commit:0:7}"
