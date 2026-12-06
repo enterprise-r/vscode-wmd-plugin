@@ -1,4 +1,6 @@
-/* Applies only when wmd.js marks the preview of a .w.md file. */
+/* The work card stylesheet, scoped to .wmd: the body of a .w.md preview,
+   which wmd.js marks, or a card's <article> in wcard, which copies this
+   file unedited. The body.wmd rules are the preview's own. */
 
 /* Colors, from the enterprise-R palette (palette.css), per VS Code theme
    kind. Dark and high contrast take the palette as is. Light themes mix
@@ -23,8 +25,14 @@ body.wmd:is(.vscode-light, .vscode-high-contrast-light) {
   --wmd-bubble-color: color-mix(in oklab, var(--ui-yellow) 60%, var(--ui-border));
   --wmd-status-color: color-mix(in oklab, var(--ui-accent) 64%, var(--ui-bg));
 }
-
+/* A box's side padding, the length it steps back by, and the notice's
+   ground, which wcard takes from its theme. */
 body.wmd {
+  --r-box-pad: 12px;
+  --notice-bg: var(--vscode-textBlockQuote-background, transparent);
+}
+
+.wmd {
   /* Defaults for every target */
   & :is(in, out) { display: none; }
   & record::before { content: attr(name) ": "; font-weight: bold; }
@@ -36,46 +44,95 @@ body.wmd {
   & .wmd-record > span { font-weight: normal; }
   & .wmd-record > .wmd-key { font-weight: bold; }
   & .wmd-record > .wmd-name { display: none; }
-  /* A <schema> is JSON, shown as written; its compact mirror shows only in flow.
-     A fenced schema is the preview's own code block, with no box around it. */
+  /* A <schema> is JSON, shown as written: it keeps its breaks and wraps a
+     line longer than its box. Its compact mirror shows only in flow. A
+     fenced schema is the preview's own code block. */
   & schema {
-    display: block; white-space: pre; margin: .5em 0; padding: .4em 1em; overflow-x: auto;
+    display: block; margin: .5em 0; overflow-x: auto;
     font-family: var(--vscode-editor-font-family, monospace);
-    border: 1px solid var(--wmd-schema-color, var(--wmd-agent-color, var(--ui-magenta)));
-    border-radius: 4px;
   }
-  & schema:has(> pre) { white-space: normal; padding: 0; border: 0; }
+  & schema:not(:has(> pre)) { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: clip; }
   & schema:has(> pre) > pre { margin: 0; }
   & .wmd-schema { display: none; }
-  /* A schema in a card takes the card's own border color: the agent's
-     lilac by default, or the color a card sets inline. */
-  & card > schema { border-color: inherit; }
   /* wmd.js writes the gonogo check and the record select as highlighted
      spans; they show only as bubbles, in full and flow. */
   & :is(.wmd-check, .wmd-select) { display: none; }
 
-  /* Boxes: full, screen and flow. Schemas take the agent's lilac. */
+  /* Boxes: full, screen and flow. A form's line is double, an agent's
+     dashed. */
   &:is(.wmd-full, .wmd-screen, .wmd-flow) {
     & :is(card, form, gonogo, go, nogo) { display: block; margin: .5em 0; padding: .5em 1em; }
     & card { border: 2px dotted var(--wmd-card-color, var(--ui-red)); }
     & card[agent] { border: var(--wmd-agent-width, 3px) dashed var(--wmd-agent-color, var(--ui-magenta)); }
-    & form { border: 3px solid var(--wmd-form-color, var(--ui-blue-bright)); }
-    /* The gonogo family is one 3px dotted stroke. go is the right path:
-       nogo grows out of the left line and go out of the right one, open on
-       that side, and stops short of the far line by --wmd-branch-inset. */
+    & form { border: 3px double var(--wmd-form-color, var(--ui-blue-bright)); }
     & go { border: 3px dotted var(--wmd-go-color, var(--ui-green)); }
     & nogo { border: 3px dotted var(--wmd-nogo-color, var(--ui-red)); }
+    /* LCARS elbows: a branch's top and bottom lines bend into its gonogo
+       line along a quarter circle of the same radius as the branch's far
+       corners, 15px at the outer edge of the 3px stroke. The branch's box
+       starts where the curve ends, 12px from the line, so its own top and
+       bottom borders never run under the curve, and the curve stops where
+       it would run along the line (its first 39 degrees), so it never
+       draws over the line's dots. The browser lays the 3px dots every 6px
+       along the whole open outline, from its top left, and closes it with
+       a dot wherever the outline ends: so a branch is a whole number of
+       6px wide, its leftover going to the far side, and as tall as its
+       content rounded up to 6px plus the step its two far corners leave
+       (1px on the left, 5px on the right), and both its borders end on
+       the line side on a whole dot, never a doubled one. Line, curve and
+       border read as one 3px dotted stroke. Go is the left branch and
+       nogo the right, so the happy path stays on the prose's line, and
+       each line takes that branch's color. The curve is a mask over the
+       branch's ::after, painted in the line's color, in the room the
+       gonogo leaves above and below a branch. The text keeps its place. */
     & gonogo {
-      border-left: 3px dotted var(--wmd-nogo-color, var(--ui-red));
-      border-right: 3px dotted var(--wmd-go-color, var(--ui-green));
+      border-left: 3px dotted var(--wmd-go-color, var(--ui-green));
+      border-right: 3px dotted var(--wmd-nogo-color, var(--ui-red));
     }
-    & gonogo > nogo { margin-left: -1em; margin-right: var(--wmd-branch-inset, clamp(.25em, 2.7%, 1em)); border-left: 0; }
-    & gonogo > go { margin-right: -1em; margin-left: var(--wmd-branch-inset, clamp(.25em, 2.7%, 1em)); border-right: 0; }
+    & gonogo > :is(go, nogo) {
+      position: relative; box-sizing: border-box;
+      width: round(down, 100% - var(--wmd-branch-inset, clamp(.25em, 2.7%, 1em)) - (12px - var(--r-box-pad)), 6px);
+    }
+    & gonogo > go {
+      height: calc-size(auto, round(up, size, 6px) + 1px);
+      margin-left: calc(12px - var(--r-box-pad));
+      margin-right: auto;
+      padding-left: max(0px, calc(var(--r-box-pad) - 12px));
+      border-left: 0;
+      border-right: 3px dotted var(--wmd-go-color, var(--ui-green));
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+      border-top-right-radius: 15px;
+      border-bottom-right-radius: 15px;
+    }
+    & gonogo > nogo {
+      height: calc-size(auto, round(up, size, 6px) + 5px);
+      margin-right: calc(12px - var(--r-box-pad));
+      margin-left: auto;
+      padding-right: max(0px, calc(var(--r-box-pad) - 12px));
+      border-right: 0;
+      border-left: 3px dotted var(--wmd-nogo-color, var(--ui-red));
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      border-top-left-radius: 15px;
+      border-bottom-left-radius: 15px;
+    }
+    & gonogo > :is(go, nogo)::after {
+      content: ""; position: absolute; top: -15px; bottom: -15px; width: 15px; pointer-events: none;
+    }
+    & gonogo > go::after {
+      left: -15px; background: var(--wmd-go-color);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M4.51 8.5A13.5 13.5 0 0 0 15 13.5' fill='none' stroke='currentColor' stroke-width='3' stroke-dasharray='3 3'/%3E%3C/svg%3E") left top / 15px 15px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M4.51 6.5A13.5 13.5 0 0 1 15 1.5' fill='none' stroke='currentColor' stroke-width='3' stroke-dasharray='3 3'/%3E%3C/svg%3E") left bottom / 15px 15px no-repeat;
+    }
+    & gonogo > nogo::after {
+      right: -15px; background: var(--wmd-nogo-color);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M10.49 8.5A13.5 13.5 0 0 1 0 13.5' fill='none' stroke='currentColor' stroke-width='3' stroke-dasharray='3 3'/%3E%3C/svg%3E") right top / 15px 15px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M10.49 6.5A13.5 13.5 0 0 0 0 1.5' fill='none' stroke='currentColor' stroke-width='3' stroke-dasharray='3 3'/%3E%3C/svg%3E") right bottom / 15px 15px no-repeat;
+    }
   }
 
   /* Bubbles and names: full and flow */
   &:is(.wmd-full, .wmd-flow) {
-    /* Yellow bubbles: in/out solid, gonogo check dashed */
+    /* Yellow bubbles: in, out and the gonogo check */
     & :is(in, out), & .wmd-check {
       display: block; margin: .5em 0; padding: .4em 1em; text-align: center;
       font-family: var(--vscode-editor-font-family, monospace);
@@ -88,7 +145,7 @@ body.wmd {
     & .wmd-check { margin-top: -.3em; margin-bottom: -.3em; }
     /* The check bubble sits right before the last go or nogo, in either order */
     & gonogo[check] { display: flex; flex-direction: column; }
-    & gonogo[check] > .wmd-check { order: 1; border-style: dashed; align-self: center; }
+    & gonogo[check] > .wmd-check { order: 1; align-self: center; }
     & gonogo[check] > :is(go, nogo):not(:has(~ go, ~ nogo)) { order: 2; }
 
     /* Form names and card agent/skill top right; each box's own status bottom right.
@@ -124,6 +181,31 @@ body.wmd {
         border-radius: 1em;
       }
     }
+
+    /* An agent's inputs sit side by side on one centered row along its
+       top edge, and wrap to a new row only when the row is full. They are
+       inline boxes on the card's centered line; the card's other children
+       keep the start. Its output sits as close to the lower edge as the
+       inputs sit to the top one: when the output closes the card, the
+       card keeps no room under it for the status, which stands beside the
+       output in the bottom-right corner, and the output stays clear of
+       both corners. A column narrower than 36rem leaves no room beside
+       the corners' name and status, so there each input keeps its own line
+       and the status its own room. The name keeps a row of its own too: a
+       wide input would otherwise run under it, and the bubble starts below
+       that row. */
+    & { container: wmd / inline-size; }
+    @container wmd (min-width: 36rem) {
+      & card:has(> in) { text-align: center; }
+      & card:has(> in) > :not(in, .wmd-schema) { text-align: start; }
+      & card > in { display: inline-block; vertical-align: top; margin-inline: .25em; }
+      & card:has(> p:last-child > out:last-child) { padding-bottom: .5em; }
+      & card > p:last-child:has(> out:last-child) { margin-bottom: 0; }
+      & card > p:last-child > out:last-child { max-width: calc(100% - 15em); }
+    }
+    @container wmd (max-width: 36rem) {
+      & card:is([agent], [skill]) { padding-top: 1.8em; }
+    }
   }
 
   /* Full: keep the live input, show only the name bubble from the mirror */
@@ -134,38 +216,61 @@ body.wmd {
     }
   }
 
-  /* Screen: no nested quotes, no front matter, no schema */
+  /* Screen: no nested quotes, no front matter and no schema. An agent's
+     prompt is for the agent; it stays on full. A branch shows once it is
+     taken, so before a run there is no nogo. */
   &.wmd-screen {
     & :is(blockquote blockquote, schema) { display: none; }
     & :is(.frontmatter, .frontmatter-error) { display: none; }
+    & card[agent] blockquote { display: none; }
+    & gonogo:not([data-result="nogo"], [data-result="error"]) > nogo { display: none; }
   }
 
-  /* Document: a plain doc, like screen but without nogo, boxes or colors, one level of quotes */
+  /* Document: a clean, printable document. No agent blocks (their prose,
+     prompts, bubbles and schemas), no quotes, no nogo, no boxes and no
+     colors; the prose, headings, forms as underlined fields, and the
+     records. */
   &.wmd-document {
-    & :is(nogo, blockquote blockquote, schema, .frontmatter, .frontmatter-error) { display: none; }
+    & :is(nogo, schema, .frontmatter, .frontmatter-error) { display: none; }
+    & :is(card[agent], card[skill], blockquote) { display: none; }
     & :is(card, form, gonogo, go) { display: block; margin: 0; padding: 0; border: 0; }
-    & .markdown-body :is(a, code, code *, pre, blockquote) { color: inherit; }
-    & .markdown-body :is(pre, code, blockquote) { background: none; }
-    & .markdown-body blockquote { border-left-color: currentColor; opacity: .8; }
+    & .markdown-body :is(a, code, code *, pre) { color: inherit; }
+    & .markdown-body :is(pre, code) { background: none; }
+    & form { margin: 0 0 1em; }
+    & form p { margin: .35em 0; }
+    /* A text field is a line to write on; a select or a textarea stays a box. */
+    & form input:not([type="checkbox"], [type="radio"]) {
+      width: auto;
+      min-width: 14em;
+      padding: 0 .15em;
+      border: 0;
+      border-bottom: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+      color: inherit;
+      font: inherit;
+    }
+    & form input:focus-visible { outline: auto; }
+    & form input::placeholder { color: inherit; opacity: .54; }
   }
 
-  /* Flow: only the enabled elements; quotes, front matter and freestanding text go */
+  /* Flow: the front matter and the enabled elements; quotes and freestanding text go.
+     The compact schema keeps its breaks and reads from the start. */
   &.wmd-flow {
-    & :is(blockquote, .frontmatter, .frontmatter-error) { display: none; }
-    /* schema compact: a square box sized to its text */
+    & blockquote { display: none; }
     & .wmd-schema {
-      display: block; width: fit-content; margin: .5em auto; padding: .4em 1em; text-align: center;
+      display: block; white-space: pre-wrap; text-align: start;
       font-family: var(--vscode-editor-font-family, monospace);
-      border: 1px solid var(--wmd-schema-color, var(--wmd-agent-color, var(--ui-magenta)));
     }
-    & card > .wmd-schema { border-color: inherit; }
     & .wmd-schema.wmd-bad { color: var(--wmd-nogo-color, var(--ui-red)); }
     & .markdown-body {
       & :not(card, form, gonogo, go, nogo, in, out, record, .wmd-record, input[record], .wmd-schema, .wmd-check,
-             in *, out *, record *, .wmd-record *, .wmd-schema *, .wmd-check *,
+             .frontmatter, .frontmatter-error,
+             in *, out *, record *, .wmd-record *, .wmd-schema *, .wmd-check *, .frontmatter *, .frontmatter-error *,
              :has(card, form, gonogo, go, nogo, in, out, record, .wmd-record, input[record])) { display: none; }
       & p:has(card, form, gonogo, go, nogo, in, out, record, .wmd-record, input[record]) { font-size: 0; }
-      & p:has(card, form, gonogo, go, nogo, in, out, record, .wmd-record, input[record]) > * { font-size: var(--markdown-font-size, 14px); }
+      & p:has(card, form, gonogo, go, nogo, in, out, record, .wmd-record, input[record]) > :not(in, out) { font-size: var(--markdown-font-size, 14px); }
       & p > :is(record, .wmd-record) { display: block; }
     }
   }
@@ -177,17 +282,31 @@ body.wmd {
     & label:has(~ input[record]) { display: none; }
   }
 
-  /* Receipt: only records, one per line */
+  /* Receipt: only records, one per line. The card as written gives an
+     example receipt, its values as placeholders, with a faint EXAMPLE
+     watermark; a run's receipt (wcard's data-status) is its records. The
+     value is gray italic and the key the text color. */
   &.wmd-receipt {
     & :is(nogo, blockquote),
     & :not(#wmd-media, #wmd-media *, record, record *, .wmd-record, .wmd-record *, input[record]:not(:has(+ .wmd-record)), :has(record, .wmd-record, input[record])) { display: none; }
     & :has(record, .wmd-record, input[record]) { font-size: 0; margin: 0; border: 0; padding: 0; }
     & :is(record, .wmd-record) { display: block; font-size: var(--markdown-font-size, 14px); }
+    &:not([data-status]) {
+      position: relative;
+      &::after {
+        content: "EXAMPLE"; position: absolute; top: 1.2em; right: .5em; pointer-events: none;
+        font: 700 56px/1 system-ui, sans-serif; letter-spacing: .1em; transform: rotate(-10deg);
+        color: color-mix(in srgb, var(--ui-accent) 20%, transparent);
+      }
+      & :is(record, .wmd-record > span:not(.wmd-key)) { color: GrayText; font-style: italic; }
+      & record::before, & .wmd-key { color: CanvasText; font-style: normal; }
+    }
   }
 
-  /* Real printing always uses the receipt rules, whichever target is picked */
+  /* Printing follows the receipt, whichever target is picked, but a
+     document prints as the document. */
   @media print {
-    &:is(.wmd-full, .wmd-screen, .wmd-document, .wmd-flow, .wmd-receipt) {
+    &:is(.wmd-full, .wmd-screen, .wmd-flow, .wmd-receipt) {
       & :is(nogo, blockquote),
       & :not(record, record *, .wmd-record, .wmd-record *, input[record]:not(:has(+ .wmd-record)), :has(record, .wmd-record, input[record])) { display: none; }
       & :has(record, .wmd-record, input[record]) { font-size: 0; margin: 0; border: 0; padding: 0; }
@@ -196,5 +315,54 @@ body.wmd {
     & input[record]:has(+ .wmd-record) { display: none; }
     & .wmd-record { display: inline; }
     & label:has(~ input[record]) { display: none; }
+    &.wmd-document {
+      font-size: 12pt;
+      & form button { display: none; }
+      & :is(h1, h2, h3) { break-after: avoid; }
+      & :is(form, record) { break-inside: avoid; }
+    }
   }
+
+  /* A box steps back by --r-box-pad, the same length as its side padding,
+     so the words in it share the column's line. The top-level boxes are a
+     card, a form and a gonogo. A branch keeps the elbow math, so it does
+     not step back. Inside a card or a form, a quote and a code block step
+     back too: that text is already in a box, and a second pad would set it
+     in from the card's own words. An agent's prompt does not: it sits with
+     the schema, in the column. */
+  &:is(.wmd-full, .wmd-screen, .wmd-flow) {
+    & .markdown-body > :is(card, form, gonogo) {
+      margin-inline: calc(-1 * var(--r-box-pad));
+      padding-inline: var(--r-box-pad);
+    }
+    & :is(card, form) :is(blockquote, pre) {
+      margin-inline: calc(-1 * var(--r-box-pad));
+      padding-inline: var(--r-box-pad);
+    }
+    /* An agent's prompt and a schema share the notice's box: its ground,
+       its curve, and a frame. The frame is symmetrical, thick on both
+       sides and thin across the top and bottom, and it is one color, the
+       card's own, so a card's inline color carries. They sit in from the
+       card's edge, with the schema's room above and below. A fenced schema
+       keeps no box of its own. The compact schema on flow takes the same
+       box. */
+    & card[agent] blockquote,
+    & schema:not(:has(> pre)),
+    & .wmd-schema {
+      margin: .5em 0;
+      padding: 0.7rem var(--r-box-pad);
+      background: var(--notice-bg, var(--ui-bg-lighter));
+      border: 1px solid var(--wmd-schema-color, var(--wmd-agent-color, var(--ui-magenta)));
+      border-inline-width: 4px;
+      border-radius: 0.6rem;
+    }
+    & card[agent] blockquote,
+    & card > schema:not(:has(> pre)),
+    & card > .wmd-schema {
+      border-color: inherit;
+    }
+  }
+  /* Code in the bubbles and the schema box is 85% of the prose, the size
+     GitHub gives code. */
+  & :is(in, out, schema:not(:has(> pre)), .wmd-schema, .wmd-check) { font-size: calc(.85 * var(--markdown-font-size, 14px)); }
 }

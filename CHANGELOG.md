@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Cards look as they do in wcard. Forms have a double line, an agent's prompt and schemas sit
+  in a rounded box, and code in bubbles and schemas is a little smaller.
+- Go is the left branch and nogo the right, each bending out of its gate with a curved corner.
+- An agent's inputs sit side by side along its top edge, and the check bubble is solid.
+- Flow shows the front matter. Screen hides agent prompts and nogo. Document hides agent cards
+  and quotes, and draws text fields as lines to write on.
+- The receipt is marked as an example, and a document prints as the document.
+
 ## 0.5.0 - 2026-11-10
 
 - The flow view takes on the enterprise-R colors: lilac agent cards, light silver blue forms,

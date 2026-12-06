@@ -22,23 +22,26 @@ styles the built-in Markdown preview for them. Other Markdown files are left unt
 ## Features
 
 - **Cards** with their `agent/skill` in the corner. Agent cards are lilac and dashed, and so
-  are their names and schemas.
-- **Forms** with their name, inputs and the record each input fills.
-- **Go/nogo gates** with the `check` bubble before the last branch.
+  are their names. An agent's prompt and a schema sit in a rounded box in their card's color.
+- **Forms** with a double line, their name, inputs and the record each input fills.
+- **Go/nogo gates**: go on the left and nogo on the right, each bending out of its side of the
+  gate, with the `check` bubble before the last branch.
 - **In/out bubbles** and **records** with their `select` path, in yellow.
 - **Colors from the enterprise-R palette**, mixed deeper on light themes for contrast.
 - **Six targets**, switched from the **W** menu in the top-right corner.
 
 ## Targets
 
-| Target     | Shows                                                     |
-| ---------- | --------------------------------------------------------- |
-| `full`     | Everything, with boxes, bubbles and labels                |
-| `flow`     | Only cards, forms, gates, bubbles and records             |
-| `screen`   | Like full, without nested quotes and front matter         |
-| `document` | A plain doc: like screen, without nogo, boxes or colors   |
-| `receipt`  | Only records, one per line. Printing uses this target too |
-| `disabled` | The plain Markdown preview, as if the extension were off  |
+| Target     | Shows                                                                          |
+| ---------- | ------------------------------------------------------------------------------ |
+| `full`     | Everything, with boxes, bubbles and labels                                     |
+| `flow`     | Only the front matter, cards, forms, gates, bubbles and records                |
+| `screen`   | Like full, without agent prompts, nogo, schemas, nested quotes or front matter |
+| `document` | A printable doc: prose, headings and forms to fill in by hand                  |
+| `receipt`  | Only records, one per line, as an example                                      |
+| `disabled` | The plain Markdown preview, as if the extension were off                       |
+
+Printing uses the receipt, except from `document`, which prints as the document.
 
 ## Usage
 
