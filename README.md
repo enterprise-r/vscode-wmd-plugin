@@ -69,9 +69,9 @@ code --install-extension wmd-*.vsix
 4. After editing `media/`, run **Developer: Reload Window** in the second window. Requires
    Node.js.
 
-`media/palette.css` is copied unedited from `r/media/projects/branding` by
-`scripts/vendor-palette.sh` (`main` by default). `media/vendor/highlight.js` is highlight.js
-core and JSON, bundled by `scripts/vendor-highlight.sh` (latest 11.x by default).
+`media/palette.css` is the palette of branding v1.2.1, copied unedited from its release zip by
+`scripts/vendor-palette.sh` and checked by `media/MANIFEST`. `media/vendor/highlight.js` is
+highlight.js core and JSON, bundled by `scripts/vendor-highlight.sh` (latest 11.x by default).
 
 ## Release
 
