@@ -3,6 +3,7 @@
 node_modules/**
 .gitignore
 .editorconfig
+AGENTS.md
 *.vsix
 images/**
 !images/icon.png
