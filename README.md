@@ -23,7 +23,8 @@ styles the built-in Markdown preview for them. Other Markdown files are left unt
 
 - **Cards** with their `agent/skill` in the corner. Agent cards are lilac and dashed, and so
   are their names. An agent's prompt and a schema sit in a rounded box in their card's color.
-- **Forms** with a double line, their name, inputs and the record each input fills.
+- **Forms** with a double line, their name, inputs and the record each input fills. Fields are
+  drawn as in wcard, in your VS Code theme's colors.
 - **Go/nogo gates**: go on the left and nogo on the right, each bending out of its side of the
   gate, with the `check` bubble before the last branch.
 - **In/out bubbles** and **records** with their `select` path, in yellow.

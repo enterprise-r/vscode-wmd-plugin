@@ -9,6 +9,8 @@
 - Flow shows the front matter. Screen hides agent prompts and nogo. Document hides agent cards
   and quotes, and draws text fields as lines to write on.
 - The receipt is marked as an example, and a document prints as the document.
+- Form fields are drawn as in wcard, in your VS Code theme's colors: rounded fields of one
+  height, drawn radios and checkboxes, and a radio group's name after its last button.
 
 ## 0.5.0 - 2026-11-10
 

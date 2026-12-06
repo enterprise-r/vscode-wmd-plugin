@@ -1,40 +1,120 @@
-/* Form controls in a .w.md preview, themed with the active IDE colors.
-   Plugin only: wcard does not vendor this file. Every selector is in :where(),
-   so a work card's own styles always win. */
+/* Form controls in a .w.md preview: the shapes of Dark-R's form fields
+   (theme/base.css of branding v1.2.2), the way wcard draws them, in the
+   active IDE colors. Plugin only: wcard takes the fields from its theme.
+   Every selector is in :where(), so a work card's own styles always win. */
 
 :where(body.wmd .markdown-body) {
-  & :where(input, select, textarea, button) {
-    border-radius: 2px;
-    font-family: var(--vscode-font-family);
-    font-size: var(--vscode-font-size);
-  }
+  --wmd-field-border: var(--vscode-input-border, var(--vscode-editorWidget-border, transparent));
+  --wmd-field-dim: var(--vscode-descriptionForeground);
+  --wmd-focus: var(--vscode-focusBorder);
+  --wmd-ring: 0 0 0 3px color-mix(in srgb, var(--vscode-focusBorder) 25%, transparent);
 
-  & :where(input:not([type]),
-        input[type="text"], input[type="search"], input[type="url"], input[type="tel"],
-        input[type="email"], input[type="password"], input[type="number"],
-        input[type="date"], input[type="time"], input[type="datetime-local"],
-        input[type="month"], input[type="week"],
-        textarea) {
+  & :where(label, legend) { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.04em; }
+
+  & :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="reset"], [type="button"], [type="image"]), textarea, select) {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.55rem 0.8rem;
+    font: inherit;
+    font-size: 1.05rem;
+    line-height: 1.3;
     color: var(--vscode-input-foreground);
     background: var(--vscode-input-background);
-    border: 1px solid var(--vscode-input-border, transparent);
-    &::placeholder { color: var(--vscode-input-placeholderForeground); }
+    border: 1px solid var(--wmd-field-border);
+    border-radius: 0.6rem;
   }
-
+  & :where(input, textarea)::placeholder { color: var(--vscode-input-placeholderForeground); }
+  & :where(input, textarea, select):where(:hover) { border-color: var(--wmd-field-dim); }
+  & :where(input, textarea, select):where(:focus) {
+    border-color: var(--wmd-focus);
+    box-shadow: var(--wmd-ring);
+  }
   /* As specific as the preview's own input:focus rule, and loaded after it. */
-  & :is(input, select, textarea):focus { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
-
+  & :is(input, select, textarea):focus { outline: none; }
+  & :where(input, textarea, select):where(:disabled) {
+    color: var(--vscode-disabledForeground);
+    border-style: dashed;
+  }
+  & :where(textarea) { min-height: 5.5rem; resize: vertical; }
+  /* One line tall, the padding and border included. */
+  & :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="reset"], [type="button"], [type="image"]), select) {
+    height: calc(1.3em + 1.1rem + 2px);
+  }
   & :where(select) {
+    appearance: none;
+    padding-right: 2rem;
     color: var(--vscode-dropdown-foreground);
-    background: var(--vscode-dropdown-background);
-    border: 1px solid var(--vscode-dropdown-border, transparent);
+    background-color: var(--vscode-dropdown-background);
+    border-color: var(--vscode-dropdown-border, var(--wmd-field-border));
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--wmd-field-dim) 50%),
+      linear-gradient(135deg, var(--wmd-field-dim) 50%, transparent 50%);
+    background-position: right 1.1rem center, right 0.75rem center;
+    background-size: 0.35rem 0.35rem;
+    background-repeat: no-repeat;
     & :where(option, optgroup) {
       color: var(--vscode-dropdown-foreground);
       background: var(--vscode-dropdown-listBackground);
     }
   }
 
+  /* Radios and checkboxes: the field look, not the native widget. The
+     checked marks are backgrounds. */
+  & :where(input[type="checkbox"], input[type="radio"]) {
+    appearance: none;
+    box-sizing: border-box;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    flex-shrink: 0;
+    vertical-align: middle;
+    background-color: var(--vscode-checkbox-background, var(--vscode-input-background));
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1px solid var(--vscode-checkbox-border, var(--wmd-field-border));
+    cursor: pointer;
+  }
+  & :where(input[type="radio"]) { border-radius: 50%; }
+  & :where(input[type="checkbox"]) { border-radius: 0.3rem; }
+  & :where(input[type="radio"]:checked) {
+    border-color: var(--vscode-button-background);
+    background-image: radial-gradient(
+      circle at center,
+      var(--vscode-button-background) 0 0.35rem,
+      transparent calc(0.35rem + 1px)
+    );
+  }
+  & :where(input[type="checkbox"]:checked) {
+    /* The check is the button's foreground, white in the stock themes; a
+       data-URI SVG cannot read a variable. */
+    border-color: var(--vscode-button-background);
+    background-color: var(--vscode-button-background);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M3.4 8.2 6.6 11.4 12.6 4.6'/%3E%3C/svg%3E");
+    background-size: 0.85rem 0.85rem;
+  }
+  & :where(input[type="checkbox"], input[type="radio"]):where(:hover):where(:not(:disabled)) {
+    border-color: var(--wmd-focus);
+  }
+  & :where(input[type="checkbox"], input[type="radio"]):where(:focus) {
+    border-color: var(--wmd-focus);
+    box-shadow: var(--wmd-ring);
+  }
+  & :where(input[type="checkbox"], input[type="radio"]):where(:disabled) { cursor: default; opacity: 0.45; }
+
+  & :where(fieldset) {
+    min-width: 0;
+    padding: 0.8rem 1rem 1rem;
+    border: 1px solid var(--vscode-widget-border, var(--wmd-field-border));
+    border-radius: 0.6rem;
+  }
+  & :where(legend) { padding: 0 0.4rem; }
+
   /* The preview's own copy button is not a form control. */
+  & :where(button, input[type="button"], input[type="submit"], input[type="reset"]):where(:not(.code-block-copy-button)) {
+    border-radius: 2px;
+    font-family: var(--vscode-font-family);
+    font-size: var(--vscode-font-size);
+  }
   & :where(button, input[type="button"], input[type="submit"]):where(:not([type="reset"], .code-block-copy-button)) {
     color: var(--vscode-button-foreground);
     background: var(--vscode-button-background);
@@ -46,10 +126,6 @@
     background: var(--vscode-button-secondaryBackground);
     border: 1px solid var(--vscode-button-secondaryBorder, transparent);
     &:where(:hover) { background: var(--vscode-button-secondaryHoverBackground); }
-  }
-
-  & :where(input[type="checkbox"], input[type="radio"]) {
-    accent-color: var(--vscode-checkbox-selectBackground, var(--vscode-checkbox-foreground));
   }
 }
 

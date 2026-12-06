@@ -58,6 +58,19 @@ body.wmd {
      spans; they show only as bubbles, in full and flow. */
   & :is(.wmd-check, .wmd-select) { display: none; }
 
+  /* A form's fields. A field is as wide as what it holds: a text field up
+     to 24rem, a number, a date or a select its own width, a textarea the
+     column. None is wider than the column. */
+  &:not(.wmd-document) form :is(input:not([type="checkbox"], [type="radio"], [type="hidden"]), select) { width: auto; max-width: 100%; }
+  &:not(.wmd-document) form input:is(:not([type]), [type="text"], [type="email"], [type="url"], [type="search"], [type="tel"], [type="password"]) { width: min(100%, 24rem); }
+  & form label { font-weight: 600; }
+  & form label:has(+ input[type="radio"]), & form input[type="radio"] + label { font-weight: normal; }
+  & form :is(input[type="checkbox"], input[type="radio"]) { margin: 0 .3em 0 .6em; vertical-align: -.1em; }
+  & form textarea { margin: .3em 0 .7em; resize: vertical; }
+  & form :is(input, select, textarea):user-invalid { border-color: var(--ui-red); outline-color: var(--ui-red); }
+  & form fieldset { margin: .6em 0; }
+  & form legend { font-weight: 600; }
+
   /* Boxes: full, screen and flow. A form's line is double, an agent's
      dashed. */
   &:is(.wmd-full, .wmd-screen, .wmd-flow) {
@@ -208,11 +221,15 @@ body.wmd {
     }
   }
 
-  /* Full: keep the live input, show only the name bubble from the mirror */
+  /* Full: keep the live input, show only the name bubble from the mirror.
+     A radio group's bubble follows its last button: the line is a flex
+     row and the mirror goes last. */
   &.wmd-full {
     @media screen {
       & .wmd-record:has(> .wmd-name:not(:empty)) { display: inline; }
       & .wmd-record > :not(.wmd-name) { display: none; }
+      & p:has(> input[type="radio"] + .wmd-record) { display: flex; flex-wrap: wrap; align-items: center; }
+      & p:has(> input[type="radio"] + .wmd-record) > .wmd-record { order: 1; }
     }
   }
 
