@@ -4,12 +4,15 @@
 
 ## 0.5.0 - 2026-11-10
 
-- The flow view takes on the Enterprise-R colors: lilac agent cards, light silver blue forms, amber statuses and yellow bubbles.
-- Go and nogo branches grow out of their gate's red and green sides, so each path reads as one line.
+- The flow view takes on the Enterprise-R colors: lilac agent cards, light silver blue forms,
+  amber statuses and yellow bubbles.
+- Go and nogo branches grow out of their gate's red and green sides, so each path reads as one
+  line.
 - Schemas match the border color of their card, including a color the card sets itself.
 - Light themes use deeper shades, so lines and labels stay easy to read on white.
 - Names and statuses show at full strength instead of faded.
-- Input names, gate checks and record selections are syntax highlighted, like inputs and outputs.
+- Input names, gate checks and record selections are syntax highlighted, like inputs and
+  outputs.
 - The view menu lists Full, Flow, Screen, Document, Receipt and Disabled.
 
 ## 0.4.0 - 2026-11-09
@@ -19,11 +22,13 @@
 - Schemas, compact schema lines, inputs and outputs are syntax highlighted.
 - Form fields and buttons follow your VS Code theme.
 - Text areas use the full width.
-- The W icon blends in with VS Code at rest, shows its colors on hover and is outlined while its menu is open.
+- The W icon blends in with VS Code at rest, shows its colors on hover and is outlined while
+  its menu is open.
 
 ## 0.3.1 - 2026-11-08
 
-- The W button in the preview matches the extension icon, with a thicker border and a lilac outer band.
+- The W button in the preview matches the extension icon, with a thicker border and a lilac
+  outer band.
 
 ## 0.3.0 - 2026-11-08
 
