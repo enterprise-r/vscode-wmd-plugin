@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <defs>
-    <!-- Enterprise-R striped gradient, running along the W from its left tip to its right tip -->
+    <!-- enterprise-R striped gradient, running along the W from its left tip to its right tip -->
     <linearGradient id="striped" gradientUnits="userSpaceOnUse" x1="25.5" y1="0" x2="102.5" y2="0">
       <stop offset="0" stop-color="#F4B965"/>
       <stop offset=".33" stop-color="#BA9EDA"/>
@@ -15,7 +15,7 @@
   <rect class="wmd-band" x="4" y="4" width="120" height="120" rx="26" fill="#0C040F"/>
   <g clip-path="url(#tile)"><rect class="wmd-band" x="12" y="12" width="104" height="104" rx="20" fill="#3F2C53" filter="url(#soft)"/></g>
   <rect class="wmd-tile" x="17" y="17" width="94" height="94" rx="16" fill="#3F2C53"/>
-  <!-- dotted card border in Enterprise-R amber -->
+  <!-- dotted card border in enterprise-R amber -->
   <rect class="wmd-border" x="17" y="17" width="94" height="94" rx="16" fill="none" stroke="#F0A202" stroke-width="4.5" stroke-dasharray="1 7.7133" stroke-linecap="round"/>
   <!-- W -->
   <path class="wmd-w" d="M32 48 L46 94 L64 62 L82 94 L96 48" fill="none" stroke="url(#striped)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>

@@ -1,6 +1,6 @@
 /* Applies only when wmd.js marks the preview of a .w.md file. */
 
-/* Colors, from the Enterprise-R palette (palette.css), per VS Code theme
+/* Colors, from the enterprise-R palette (palette.css), per VS Code theme
    kind. Dark and high contrast take the palette as is. Light themes mix
    each color toward the palette's deep lilac (lines) or its background
    (text), for contrast on white. Each use falls back to the dark color,

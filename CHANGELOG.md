@@ -4,7 +4,7 @@
 
 ## 0.5.0 - 2026-11-10
 
-- The flow view takes on the Enterprise-R colors: lilac agent cards, light silver blue forms,
+- The flow view takes on the enterprise-R colors: lilac agent cards, light silver blue forms,
   amber statuses and yellow bubbles.
 - Go and nogo branches grow out of their gate's red and green sides, so each path reads as one
   line.
@@ -34,7 +34,7 @@
 
 - The receipt view lists records without extra spacing around them.
 - In a gate, the green go side is on the right.
-- Colors come from the Enterprise-R palette, including the icon's.
+- Colors come from the enterprise-R palette, including the icon's.
 
 ## 0.2.3 - 2026-10-30
 

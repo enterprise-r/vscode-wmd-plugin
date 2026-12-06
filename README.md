@@ -26,7 +26,7 @@ styles the built-in Markdown preview for them. Other Markdown files are left unt
 - **Forms** with their name, inputs and the record each input fills.
 - **Go/nogo gates** with the `check` bubble before the last branch.
 - **In/out bubbles** and **records** with their `select` path, in yellow.
-- **Colors from the Enterprise-R palette**, mixed deeper on light themes for contrast.
+- **Colors from the enterprise-R palette**, mixed deeper on light themes for contrast.
 - **Six targets**, switched from the **W** menu in the top-right corner.
 
 ## Targets
@@ -104,5 +104,5 @@ Report bugs on [GitHub Issues](https://github.com/enterprise-r/vscode-wmd-plugin
 
 ## About
 
-Made by [Enterprise-R](https://www.enterprise-r.com). Contact:
+Made by [enterprise-R](https://www.enterprise-r.com). Contact:
 [info@enterprise-r.com](mailto:info@enterprise-r.com).
