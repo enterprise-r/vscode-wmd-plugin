@@ -4,6 +4,7 @@ node_modules/**
 .gitignore
 .editorconfig
 AGENTS.md
+.agents/**
 *.vsix
 images/**
 !images/icon.png
