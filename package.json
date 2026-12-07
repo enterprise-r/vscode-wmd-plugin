@@ -2,7 +2,7 @@
   "name": "wmd",
   "displayName": "Workcard",
   "description": "View .w.md work cards, the Markdown format for reliable AI workflows, as cards, forms, go/nogo gates and records.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "publisher": "enterprise-r",
   "author": {
     "name": "enterprise-R",

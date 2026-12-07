@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.5.1 - 2026-12-07
+
 - Cards look as they do in wcard. Forms have a double line, an agent's prompt and schemas sit
   in a rounded box, and code in bubbles and schemas is a little smaller.
 - Go is the left branch and nogo the right, each bending out of its gate with a curved corner.
