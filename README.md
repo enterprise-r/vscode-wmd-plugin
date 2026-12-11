@@ -21,7 +21,7 @@ styles the built-in Markdown preview for them. Other Markdown files are left unt
 
 ## Features
 
-- **Cards** with their `agent/skill` in the corner. Agent cards are lilac and dashed, and so
+- **Cards** with their `agent/skill` in the corner. Agent Cards are lilac and dashed, and so
   are their names. An agent's prompt and a schema sit in a rounded box in their card's color.
 - **Forms** with a double line, their name, inputs and the record each input fills. Fields are
   drawn as in wcard, in your VS Code theme's colors.
@@ -36,8 +36,8 @@ styles the built-in Markdown preview for them. Other Markdown files are left unt
 | Target     | Shows                                                                          |
 | ---------- | ------------------------------------------------------------------------------ |
 | `full`     | Everything, with boxes, bubbles and labels                                     |
-| `flow`     | Only the front matter, cards, forms, gates, bubbles and records                |
-| `screen`   | Like full, without agent prompts, nogo, schemas, nested quotes or front matter |
+| `flow`     | Only the Front Matter, cards, forms, gates, bubbles and records                |
+| `screen`   | Like full, without agent prompts, nogo, schemas, nested quotes or Front Matter |
 | `document` | A printable doc: prose, headings and forms to fill in by hand                  |
 | `receipt`  | Only records, one per line, as an example                                      |
 | `disabled` | The plain Markdown preview, as if the extension were off                       |
