@@ -21,5 +21,5 @@ python3 -m zipfile -e "$zip" "$tmp"
 line=$(grep '  palette/palette\.css$' "$tmp/MANIFEST")
 (cd "$tmp" && echo "$line" | sha256sum --quiet --strict -c)
 cp "$tmp/palette/palette.css" "$here/media/palette.css"
-echo "${line/palette\//media/}" > "$here/media/MANIFEST"
+echo "${line/palette\//media/}" >"$here/media/MANIFEST"
 (cd "$here" && sha256sum --quiet --strict -c media/MANIFEST)

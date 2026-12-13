@@ -20,13 +20,14 @@ npm pack -q "highlight.js@$version" >/dev/null
 tar -xzf highlight.js-*.tgz
 resolved=$(node -p "require('./package/package.json').version")
 
-cat > entry.js <<'JS'
+cat >entry.js <<'JS'
 import hljs from './package/es/core.js';
 import json from './package/es/languages/json.js';
 hljs.registerLanguage('json', json);
 export default hljs;
 JS
-npx --yes esbuild@0.25 entry.js --bundle --format=esm --legal-comments=none --log-level=warning > bundle.js
+npx --yes esbuild@0.25 entry.js --bundle --format=esm \
+  --legal-comments=none --log-level=warning >bundle.js
 
 mkdir -p "$(dirname "$out")"
 {
@@ -36,5 +37,5 @@ mkdir -p "$(dirname "$out")"
   sed -e 's/[[:space:]]*$//' -e 's/^/ * /' -e 's/^ \* $/ */' package/LICENSE
   echo " */"
   cat bundle.js
-} > "$out"
+} >"$out"
 echo "Vendor highlight.js $resolved, core and JSON"
