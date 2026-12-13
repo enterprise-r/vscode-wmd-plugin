@@ -2,3 +2,5 @@
 09e57701750fdf94e1f3a75172251e967f2ed5b1
 # Write enterprise-R (enterprise-r/r-arch#85)
 864afe48209f579dcdf8abe64f1bf52a4e04e556
+# Format existing shell scripts with shfmt
+8a0385357d433d8a4747e77acf9958d28454ecea
