@@ -1,7 +1,3 @@
-This repository is public. Anyone working here, human or bot, follows the stricter
-public-repository rule at `r/docs/system/git.md`. Internal details are referenced only as R-Sys
-paths, never as private URLs and never by copying their contents.
-
 <p align="center">
   <img src="images/icon.png" width="96" alt="Workcard icon">
 </p>
@@ -110,3 +106,9 @@ Report bugs on [GitHub Issues](https://github.com/enterprise-r/vscode-wmd-plugin
 
 Made by [enterprise-R](https://www.enterprise-r.com). Contact:
 [info@enterprise-r.com](mailto:info@enterprise-r.com).
+
+## Notice for enterprise-R members and bots
+
+This repository is public. Anyone working here follows the stricter public-repository rule at
+`r/docs/system/git.md`. Internal details are referenced only as R-Sys paths, never as private
+URLs and never by copying their contents.
