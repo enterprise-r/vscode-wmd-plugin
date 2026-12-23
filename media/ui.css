@@ -2,26 +2,50 @@
 
 /* Target selector: the W icon opens a small menu */
 #wmd-media {
-  position: fixed; top: .75em; right: .75em; z-index: 1000;
+  position: fixed;
+  top: 0.75em;
+  right: 0.75em;
+  z-index: 1000;
   font-family: var(--vscode-font-family, sans-serif);
   font-size: var(--vscode-font-size, 13px);
 }
 #wmd-media > button {
-  display: block; width: 2.2em; height: 2.2em; padding: 0;
-  border: 0; border-radius: 22%; background: none;
+  display: block;
+  width: 2.2em;
+  height: 2.2em;
+  padding: 0;
+  border: 0;
+  border-radius: 22%;
+  background: none;
   cursor: pointer;
 }
-#wmd-media > button > svg { display: block; width: 100%; height: 100%; }
-#wmd-media:hover > button {
-  background: var(--vscode-toolbar-hoverBackground, var(--vscode-list-hoverBackground, transparent));
+#wmd-media > button > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-#wmd-media > button:focus-visible { outline: 1px solid var(--vscode-focusBorder, #007fd4); outline-offset: 2px; }
+#wmd-media:hover > button {
+  background: var(
+    --vscode-toolbar-hoverBackground,
+    var(--vscode-list-hoverBackground, transparent)
+  );
+}
+#wmd-media > button:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder, #007fd4);
+  outline-offset: 2px;
+}
 /* At rest the tile and outer band drop out and the mark takes the inactive tab
    color. Hover releases those overrides, so the SVG's own colors return.
    An open menu, or a press, draws a 2px border in the branding magenta. */
-#wmd-media:not(:hover) > button :is(.wmd-band, .wmd-tile) { opacity: 0; }
-#wmd-media:not(:hover) > button :is(.wmd-border, .wmd-w) { stroke: var(--vscode-tab-inactiveForeground, var(--vscode-foreground)); }
-#wmd-media:not(:hover) > button .wmd-bell { fill: var(--vscode-tab-inactiveForeground, var(--vscode-foreground)); }
+#wmd-media:not(:hover) > button :is(.wmd-band, .wmd-tile) {
+  opacity: 0;
+}
+#wmd-media:not(:hover) > button :is(.wmd-border, .wmd-w) {
+  stroke: var(--vscode-tab-inactiveForeground, var(--vscode-foreground));
+}
+#wmd-media:not(:hover) > button .wmd-bell {
+  fill: var(--vscode-tab-inactiveForeground, var(--vscode-foreground));
+}
 #wmd-media:is(.open, :active) > button .wmd-border {
   stroke: var(--ui-border-active);
   stroke-width: 2px;
@@ -29,34 +53,73 @@
   vector-effect: non-scaling-stroke;
 }
 #wmd-media > ul {
-  display: none; position: absolute; top: 2.5em; right: 0; min-width: 8em;
-  margin: 0; padding: .25em; list-style: none; border-radius: 6px;
+  display: none;
+  position: absolute;
+  top: 2.5em;
+  right: 0;
+  min-width: 8em;
+  margin: 0;
+  padding: 0.25em;
+  list-style: none;
+  border-radius: 6px;
   background: var(--vscode-menu-background, var(--vscode-editorWidget-background, #252526));
   color: var(--vscode-menu-foreground, var(--vscode-foreground, #ccc));
   border: 1px solid var(--vscode-menu-border, var(--vscode-widget-border, transparent));
-  box-shadow: 0 4px 12px var(--vscode-widget-shadow, rgba(0,0,0,.35));
+  box-shadow: 0 4px 12px var(--vscode-widget-shadow, rgba(0, 0, 0, 0.35));
 }
-#wmd-media.open > ul { display: block; }
+#wmd-media.open > ul {
+  display: block;
+}
 /* Tooltip styled like the IDE hover widget, shown after the usual hover delay */
 #wmd-media::after {
-  content: attr(data-tip); position: absolute; top: 2.6em; right: 0;
-  padding: .2em .5em; border-radius: 3px; white-space: nowrap; pointer-events: none;
+  content: attr(data-tip);
+  position: absolute;
+  top: 2.6em;
+  right: 0;
+  padding: 0.2em 0.5em;
+  border-radius: 3px;
+  white-space: nowrap;
+  pointer-events: none;
   background: var(--vscode-editorHoverWidget-background, #252526);
   color: var(--vscode-editorHoverWidget-foreground, var(--vscode-foreground, #ccc));
   border: 1px solid var(--vscode-editorHoverWidget-border, #454545);
-  box-shadow: 0 2px 8px var(--vscode-widget-shadow, rgba(0,0,0,.36));
-  opacity: 0; visibility: hidden; transition: opacity .1s, visibility 0s .1s;
+  box-shadow: 0 2px 8px var(--vscode-widget-shadow, rgba(0, 0, 0, 0.36));
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.1s,
+    visibility 0s 0.1s;
 }
 #wmd-media:not(.open):has(> button:hover)::after {
-  opacity: 1; visibility: visible; transition: opacity .1s .5s, visibility 0s .5s;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.1s 0.5s,
+    visibility 0s 0.5s;
 }
 #wmd-media li {
-  position: relative; margin: 0; padding: .3em .8em .3em 1.8em;
-  border-radius: 4px; cursor: pointer; text-transform: capitalize; white-space: nowrap;
+  position: relative;
+  margin: 0;
+  padding: 0.3em 0.8em 0.3em 1.8em;
+  border-radius: 4px;
+  cursor: pointer;
+  text-transform: capitalize;
+  white-space: nowrap;
 }
 #wmd-media li:hover {
-  background: var(--vscode-menu-selectionBackground, var(--vscode-list-hoverBackground, #094771));
+  background: var(
+    --vscode-menu-selectionBackground,
+    var(--vscode-list-hoverBackground, #094771)
+  );
   color: var(--vscode-menu-selectionForeground, inherit);
 }
-#wmd-media li[aria-checked="true"]::before { content: "\2713"; position: absolute; left: .6em; }
-@media print { #wmd-media { display: none; } }
+#wmd-media li[aria-checked="true"]::before {
+  content: "\2713";
+  position: absolute;
+  left: 0.6em;
+}
+@media print {
+  #wmd-media {
+    display: none;
+  }
+}

@@ -34,52 +34,134 @@ body.wmd {
 
 .wmd {
   /* Defaults for every target */
-  & :is(in, out) { display: none; }
-  & record::before { content: attr(name) ": "; font-weight: bold; }
+  & :is(in, out) {
+    display: none;
+  }
+  & record::before {
+    content: attr(name) ": ";
+    font-weight: bold;
+  }
   /* One record per line, even when several share a paragraph */
-  & p > record { display: block; }
+  & p > record {
+    display: block;
+  }
   /* A textarea takes the full width, its border inside it */
-  & textarea { display: block; box-sizing: border-box; width: 100%; }
-  & .wmd-record { display: none; white-space: pre; font-weight: bold; }
-  & .wmd-record > span { font-weight: normal; }
-  & .wmd-record > .wmd-key { font-weight: bold; }
-  & .wmd-record > .wmd-name { display: none; }
+  & textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  & .wmd-record {
+    display: none;
+    white-space: pre;
+    font-weight: bold;
+  }
+  & .wmd-record > span {
+    font-weight: normal;
+  }
+  & .wmd-record > .wmd-key {
+    font-weight: bold;
+  }
+  & .wmd-record > .wmd-name {
+    display: none;
+  }
   /* A <schema> is JSON, shown as written: it keeps its breaks and wraps a
      line longer than its box. Its compact mirror shows only in flow. A
      fenced schema is the preview's own code block. */
   & schema {
-    display: block; margin: .5em 0; overflow-x: auto;
+    display: block;
+    margin: 0.5em 0;
+    overflow-x: auto;
     font-family: var(--vscode-editor-font-family, monospace);
   }
-  & schema:not(:has(> pre)) { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: clip; }
-  & schema:has(> pre) > pre { margin: 0; }
-  & .wmd-schema { display: none; }
+  & schema:not(:has(> pre)) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: clip;
+  }
+  & schema:has(> pre) > pre {
+    margin: 0;
+  }
+  & .wmd-schema {
+    display: none;
+  }
   /* wmd.js writes the gonogo check and the record select as highlighted
      spans; they show only as bubbles, in full and flow. */
-  & :is(.wmd-check, .wmd-select) { display: none; }
+  & :is(.wmd-check, .wmd-select) {
+    display: none;
+  }
 
   /* A form's fields. A field is as wide as what it holds: a text field up
      to 24rem, a number, a date or a select its own width, a textarea the
      column. None is wider than the column. */
-  &:not(.wmd-document) form :is(input:not([type="checkbox"], [type="radio"], [type="hidden"]), select) { width: auto; max-width: 100%; }
-  &:not(.wmd-document) form input:is(:not([type]), [type="text"], [type="email"], [type="url"], [type="search"], [type="tel"], [type="password"]) { width: min(100%, 24rem); }
-  & form label { font-weight: 600; }
-  & form label:has(+ input[type="radio"]), & form input[type="radio"] + label { font-weight: normal; }
-  & form :is(input[type="checkbox"], input[type="radio"]) { margin: 0 .3em 0 .6em; vertical-align: -.1em; }
-  & form textarea { margin: .3em 0 .7em; resize: vertical; }
-  & form :is(input, select, textarea):user-invalid { border-color: var(--ui-red); outline-color: var(--ui-red); }
-  & form fieldset { margin: .6em 0; }
-  & form legend { font-weight: 600; }
+  &:not(.wmd-document)
+    form
+    :is(input:not([type="checkbox"], [type="radio"], [type="hidden"]), select) {
+    width: auto;
+    max-width: 100%;
+  }
+  &:not(.wmd-document)
+    form
+    input:is(
+      :not([type]),
+      [type="text"],
+      [type="email"],
+      [type="url"],
+      [type="search"],
+      [type="tel"],
+      [type="password"]
+    ) {
+    width: min(100%, 24rem);
+  }
+  & form label {
+    font-weight: 600;
+  }
+  & form label:has(+ input[type="radio"]),
+  & form input[type="radio"] + label {
+    font-weight: normal;
+  }
+  & form :is(input[type="checkbox"], input[type="radio"]) {
+    margin: 0 0.3em 0 0.6em;
+    vertical-align: -0.1em;
+  }
+  & form textarea {
+    margin: 0.3em 0 0.7em;
+    resize: vertical;
+  }
+  & form :is(input, select, textarea):user-invalid {
+    border-color: var(--ui-red);
+    outline-color: var(--ui-red);
+  }
+  & form fieldset {
+    margin: 0.6em 0;
+  }
+  & form legend {
+    font-weight: 600;
+  }
 
   /* Boxes: full, screen and flow. A form's line is double, an agent's
      dashed. */
   &:is(.wmd-full, .wmd-screen, .wmd-flow) {
-    & :is(card, form, gonogo, go, nogo) { display: block; margin: .5em 0; padding: .5em 1em; }
-    & card { border: 2px dotted var(--wmd-card-color, var(--ui-red)); }
-    & card[agent] { border: var(--wmd-agent-width, 3px) dashed var(--wmd-agent-color, var(--ui-magenta)); }
-    & form { border: 3px double var(--wmd-form-color, var(--ui-blue-bright)); }
-    & go { border: 3px dotted var(--wmd-go-color, var(--ui-green)); }
-    & nogo { border: 3px dotted var(--wmd-nogo-color, var(--ui-red)); }
+    & :is(card, form, gonogo, go, nogo) {
+      display: block;
+      margin: 0.5em 0;
+      padding: 0.5em 1em;
+    }
+    & card {
+      border: 2px dotted var(--wmd-card-color, var(--ui-red));
+    }
+    & card[agent] {
+      border: var(--wmd-agent-width, 3px) dashed var(--wmd-agent-color, var(--ui-magenta));
+    }
+    & form {
+      border: 3px double var(--wmd-form-color, var(--ui-blue-bright));
+    }
+    & go {
+      border: 3px dotted var(--wmd-go-color, var(--ui-green));
+    }
+    & nogo {
+      border: 3px dotted var(--wmd-nogo-color, var(--ui-red));
+    }
     /* LCARS elbows: a branch's top and bottom lines bend into its gonogo
        line along a quarter circle of the same radius as the branch's far
        corners, 15px at the outer edge of the 3px stroke. The branch's box
@@ -103,8 +185,15 @@ body.wmd {
       border-right: 3px dotted var(--wmd-nogo-color, var(--ui-red));
     }
     & gonogo > :is(go, nogo) {
-      position: relative; box-sizing: border-box;
-      width: round(down, 100% - var(--wmd-branch-inset, clamp(.25em, 2.7%, 1em)) - (12px - var(--r-box-pad)), 6px);
+      position: relative;
+      box-sizing: border-box;
+      width: round(
+        down,
+        100% -
+        var(--wmd-branch-inset, clamp(0.25em, 2.7%, 1em)) -
+        (12px - var(--r-box-pad)),
+        6px
+      );
     }
     & gonogo > go {
       height: calc-size(auto, round(up, size, 6px) + 1px);
@@ -131,65 +220,134 @@ body.wmd {
       border-bottom-left-radius: 15px;
     }
     & gonogo > :is(go, nogo)::after {
-      content: ""; position: absolute; top: -15px; bottom: -15px; width: 15px; pointer-events: none;
+      content: "";
+      position: absolute;
+      top: -15px;
+      bottom: -15px;
+      width: 15px;
+      pointer-events: none;
     }
     & gonogo > go::after {
-      left: -15px; background: var(--wmd-go-color);
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M4.51 8.5A13.5 13.5 0 0 0 15 13.5' fill='none' stroke='currentColor' stroke-width='3' stroke-dasharray='3 3'/%3E%3C/svg%3E") left top / 15px 15px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M4.51 6.5A13.5 13.5 0 0 1 15 1.5' fill='none' stroke='currentColor' stroke-width='3' stroke-dasharray='3 3'/%3E%3C/svg%3E") left bottom / 15px 15px no-repeat;
+      left: -15px;
+      background: var(--wmd-go-color);
+      mask:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M4.51 8.5A13.5 13.5 0 0 0 15 13.5' fill='none' stroke='currentColor' stroke-width='3' stroke-dasharray='3 3'/%3E%3C/svg%3E")
+        left top / 15px 15px no-repeat,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M4.51 6.5A13.5 13.5 0 0 1 15 1.5' fill='none' stroke='currentColor' stroke-width='3' stroke-dasharray='3 3'/%3E%3C/svg%3E")
+        left bottom / 15px 15px no-repeat;
     }
     & gonogo > nogo::after {
-      right: -15px; background: var(--wmd-nogo-color);
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M10.49 8.5A13.5 13.5 0 0 1 0 13.5' fill='none' stroke='currentColor' stroke-width='3' stroke-dasharray='3 3'/%3E%3C/svg%3E") right top / 15px 15px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M10.49 6.5A13.5 13.5 0 0 0 0 1.5' fill='none' stroke='currentColor' stroke-width='3' stroke-dasharray='3 3'/%3E%3C/svg%3E") right bottom / 15px 15px no-repeat;
+      right: -15px;
+      background: var(--wmd-nogo-color);
+      mask:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M10.49 8.5A13.5 13.5 0 0 1 0 13.5' fill='none' stroke='currentColor' stroke-width='3' stroke-dasharray='3 3'/%3E%3C/svg%3E")
+        right top / 15px 15px no-repeat,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M10.49 6.5A13.5 13.5 0 0 0 0 1.5' fill='none' stroke='currentColor' stroke-width='3' stroke-dasharray='3 3'/%3E%3C/svg%3E")
+        right bottom / 15px 15px no-repeat;
     }
   }
 
   /* Bubbles and names: full and flow */
   &:is(.wmd-full, .wmd-flow) {
     /* Yellow bubbles: in, out and the gonogo check */
-    & :is(in, out), & .wmd-check {
-      display: block; margin: .5em 0; padding: .4em 1em; text-align: center;
+    & :is(in, out),
+    & .wmd-check {
+      display: block;
+      margin: 0.5em 0;
+      padding: 0.4em 1em;
+      text-align: center;
       font-family: var(--vscode-editor-font-family, monospace);
       border: 1px solid var(--wmd-bubble-color, var(--ui-yellow));
       border-radius: 1em;
     }
-    & :is(in, out) { width: fit-content; margin-left: auto; margin-right: auto; }
-    & in { margin-top: -.3em; }
-    & out { margin-bottom: -.3em; border-radius: 0; } /* square box */
-    & .wmd-check { margin-top: -.3em; margin-bottom: -.3em; }
+    & :is(in, out) {
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    & in {
+      margin-top: -0.3em;
+    }
+    & out {
+      margin-bottom: -0.3em;
+      border-radius: 0;
+    } /* square box */
+    & .wmd-check {
+      margin-top: -0.3em;
+      margin-bottom: -0.3em;
+    }
     /* The check bubble sits right before the last go or nogo, in either order */
-    & gonogo[check] { display: flex; flex-direction: column; }
-    & gonogo[check] > .wmd-check { order: 1; align-self: center; }
-    & gonogo[check] > :is(go, nogo):not(:has(~ go, ~ nogo)) { order: 2; }
+    & gonogo[check] {
+      display: flex;
+      flex-direction: column;
+    }
+    & gonogo[check] > .wmd-check {
+      order: 1;
+      align-self: center;
+    }
+    & gonogo[check] > :is(go, nogo):not(:has(~ go, ~ nogo)) {
+      order: 2;
+    }
 
     /* Form names and card agent/skill top right; each box's own status bottom right.
        ::after is already the name. A box with data-state
        is left alone: wcard draws its run mark there. */
-    & :is(form[name], card[agent], card[skill]) { position: relative; }
-    & :is(card[agent], card[skill])::after, & form[name]::after, & .wmd-record > .wmd-name,
+    & :is(form[name], card[agent], card[skill]) {
+      position: relative;
+    }
+    & :is(card[agent], card[skill])::after,
+    & form[name]::after,
+    & .wmd-record > .wmd-name,
     & :is(card, form, go, nogo)[status]:not([data-state])::before {
-      font-size: .75em; font-weight: normal;
+      font-size: 0.75em;
+      font-weight: normal;
       font-family: var(--vscode-editor-font-family, monospace);
     }
-    & :is(form[name], card[agent], card[skill])::after { position: absolute; top: .3em; right: .6em; }
-    & :is(card, form, go, nogo)[status]:not([data-state]) { position: relative; padding-bottom: 1.8em; }
+    & :is(form[name], card[agent], card[skill])::after {
+      position: absolute;
+      top: 0.3em;
+      right: 0.6em;
+    }
+    & :is(card, form, go, nogo)[status]:not([data-state]) {
+      position: relative;
+      padding-bottom: 1.8em;
+    }
     & :is(card, form, go, nogo)[status]:not([data-state])::before {
-      content: attr(status); position: absolute; bottom: .3em; right: .6em;
+      content: attr(status);
+      position: absolute;
+      bottom: 0.3em;
+      right: 0.6em;
       color: var(--wmd-status-color, var(--ui-accent));
     }
-    & form[name]::after { content: attr(name); }
-    & card[agent][skill]::after { content: attr(agent) "/" attr(skill); }
-    & card[agent]:not([skill])::after { content: attr(agent); }
-    & card[agent]::after { color: var(--wmd-agent-name-color, var(--wmd-agent-color, var(--ui-magenta))); }
-    & card[skill]:not([agent])::after { content: attr(skill); }
+    & form[name]::after {
+      content: attr(name);
+    }
+    & card[agent][skill]::after {
+      content: attr(agent) "/" attr(skill);
+    }
+    & card[agent]:not([skill])::after {
+      content: attr(agent);
+    }
+    & card[agent]::after {
+      color: var(--wmd-agent-name-color, var(--wmd-agent-color, var(--ui-magenta)));
+    }
+    & card[skill]:not([agent])::after {
+      content: attr(skill);
+    }
 
     /* Input names and record select as small yellow bubbles; the input label is the tooltip */
     @media screen {
       & record[select] > .wmd-select {
-        font-size: .75em; font-weight: normal;
+        font-size: 0.75em;
+        font-weight: normal;
         font-family: var(--vscode-editor-font-family, monospace);
       }
-      & record[select] > .wmd-select, & .wmd-record > .wmd-name:not(:empty) {
-        display: inline; padding: 0 .5ex; margin: 0 1ex; white-space: normal;
+      & record[select] > .wmd-select,
+      & .wmd-record > .wmd-name:not(:empty) {
+        display: inline;
+        padding: 0 0.5ex;
+        margin: 0 1ex;
+        white-space: normal;
         border: 1px solid var(--wmd-bubble-color, var(--ui-yellow));
         border-radius: 1em;
       }
@@ -207,17 +365,35 @@ body.wmd {
        and the status its own room. The name keeps a row of its own too: a
        wide input would otherwise run under it, and the bubble starts below
        that row. */
-    & { container: wmd / inline-size; }
+    & {
+      container: wmd / inline-size;
+    }
     @container wmd (min-width: 36rem) {
-      & card:has(> in) { text-align: center; }
-      & card:has(> in) > :not(in, .wmd-schema) { text-align: start; }
-      & card > in { display: inline-block; vertical-align: top; margin-inline: .25em; }
-      & card:has(> p:last-child > out:last-child) { padding-bottom: .5em; }
-      & card > p:last-child:has(> out:last-child) { margin-bottom: 0; }
-      & card > p:last-child > out:last-child { max-width: calc(100% - 15em); }
+      & card:has(> in) {
+        text-align: center;
+      }
+      & card:has(> in) > :not(in, .wmd-schema) {
+        text-align: start;
+      }
+      & card > in {
+        display: inline-block;
+        vertical-align: top;
+        margin-inline: 0.25em;
+      }
+      & card:has(> p:last-child > out:last-child) {
+        padding-bottom: 0.5em;
+      }
+      & card > p:last-child:has(> out:last-child) {
+        margin-bottom: 0;
+      }
+      & card > p:last-child > out:last-child {
+        max-width: calc(100% - 15em);
+      }
     }
     @container wmd (max-width: 36rem) {
-      & card:is([agent], [skill]) { padding-top: 1.8em; }
+      & card:is([agent], [skill]) {
+        padding-top: 1.8em;
+      }
     }
   }
 
@@ -226,10 +402,20 @@ body.wmd {
      row and the mirror goes last. */
   &.wmd-full {
     @media screen {
-      & .wmd-record:has(> .wmd-name:not(:empty)) { display: inline; }
-      & .wmd-record > :not(.wmd-name) { display: none; }
-      & p:has(> input[type="radio"] + .wmd-record) { display: flex; flex-wrap: wrap; align-items: center; }
-      & p:has(> input[type="radio"] + .wmd-record) > .wmd-record { order: 1; }
+      & .wmd-record:has(> .wmd-name:not(:empty)) {
+        display: inline;
+      }
+      & .wmd-record > :not(.wmd-name) {
+        display: none;
+      }
+      & p:has(> input[type="radio"] + .wmd-record) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      & p:has(> input[type="radio"] + .wmd-record) > .wmd-record {
+        order: 1;
+      }
     }
   }
 
@@ -237,10 +423,18 @@ body.wmd {
      prompt is for the agent; it stays on full. A branch shows once it is
      taken, so before a run there is no nogo. */
   &.wmd-screen {
-    & :is(blockquote blockquote, schema) { display: none; }
-    & :is(.frontmatter, .frontmatter-error) { display: none; }
-    & card[agent] blockquote { display: none; }
-    & gonogo:not([data-result="nogo"], [data-result="error"]) > nogo { display: none; }
+    & :is(blockquote blockquote, schema) {
+      display: none;
+    }
+    & :is(.frontmatter, .frontmatter-error) {
+      display: none;
+    }
+    & card[agent] blockquote {
+      display: none;
+    }
+    & gonogo:not([data-result="nogo"], [data-result="error"]) > nogo {
+      display: none;
+    }
   }
 
   /* Document: a clean, printable document. No agent blocks (their prose,
@@ -248,18 +442,35 @@ body.wmd {
      colors; the prose, headings, forms as underlined fields, and the
      records. */
   &.wmd-document {
-    & :is(nogo, schema, .frontmatter, .frontmatter-error) { display: none; }
-    & :is(card[agent], card[skill], blockquote) { display: none; }
-    & :is(card, form, gonogo, go) { display: block; margin: 0; padding: 0; border: 0; }
-    & .markdown-body :is(a, code, code *, pre) { color: inherit; }
-    & .markdown-body :is(pre, code) { background: none; }
-    & form { margin: 0 0 1em; }
-    & form p { margin: .35em 0; }
+    & :is(nogo, schema, .frontmatter, .frontmatter-error) {
+      display: none;
+    }
+    & :is(card[agent], card[skill], blockquote) {
+      display: none;
+    }
+    & :is(card, form, gonogo, go) {
+      display: block;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    & .markdown-body :is(a, code, code *, pre) {
+      color: inherit;
+    }
+    & .markdown-body :is(pre, code) {
+      background: none;
+    }
+    & form {
+      margin: 0 0 1em;
+    }
+    & form p {
+      margin: 0.35em 0;
+    }
     /* A text field is a line to write on; a select or a textarea stays a box. */
     & form input:not([type="checkbox"], [type="radio"]) {
       width: auto;
       min-width: 14em;
-      padding: 0 .15em;
+      padding: 0 0.15em;
       border: 0;
       border-bottom: 1px solid color-mix(in srgb, currentColor 50%, transparent);
       border-radius: 0;
@@ -268,35 +479,84 @@ body.wmd {
       color: inherit;
       font: inherit;
     }
-    & form input:focus-visible { outline: auto; }
-    & form input::placeholder { color: inherit; opacity: .54; }
+    & form input:focus-visible {
+      outline: auto;
+    }
+    & form input::placeholder {
+      color: inherit;
+      opacity: 0.54;
+    }
   }
 
   /* Flow: the front matter and the enabled elements; quotes and freestanding text go.
      The compact schema keeps its breaks and reads from the start. */
   &.wmd-flow {
-    & blockquote { display: none; }
+    & blockquote {
+      display: none;
+    }
     & .wmd-schema {
-      display: block; white-space: pre-wrap; text-align: start;
+      display: block;
+      white-space: pre-wrap;
+      text-align: start;
       font-family: var(--vscode-editor-font-family, monospace);
     }
-    & .wmd-schema.wmd-bad { color: var(--wmd-nogo-color, var(--ui-red)); }
+    & .wmd-schema.wmd-bad {
+      color: var(--wmd-nogo-color, var(--ui-red));
+    }
     & .markdown-body {
-      & :not(card, form, gonogo, go, nogo, in, out, record, .wmd-record, input[record], .wmd-schema, .wmd-check,
-             .frontmatter, .frontmatter-error,
-             in *, out *, record *, .wmd-record *, .wmd-schema *, .wmd-check *, .frontmatter *, .frontmatter-error *,
-             :has(card, form, gonogo, go, nogo, in, out, record, .wmd-record, input[record])) { display: none; }
-      & p:has(card, form, gonogo, go, nogo, in, out, record, .wmd-record, input[record]) { font-size: 0; }
-      & p:has(card, form, gonogo, go, nogo, in, out, record, .wmd-record, input[record]) > :not(in, out) { font-size: var(--markdown-font-size, 14px); }
-      & p > :is(record, .wmd-record) { display: block; }
+      &
+        :not(
+          card,
+          form,
+          gonogo,
+          go,
+          nogo,
+          in,
+          out,
+          record,
+          .wmd-record,
+          input[record],
+          .wmd-schema,
+          .wmd-check,
+          .frontmatter,
+          .frontmatter-error,
+          in *,
+          out *,
+          record *,
+          .wmd-record *,
+          .wmd-schema *,
+          .wmd-check *,
+          .frontmatter *,
+          .frontmatter-error *,
+          :has(card, form, gonogo, go, nogo, in, out, record, .wmd-record, input[record])
+        ) {
+        display: none;
+      }
+      & p:has(card, form, gonogo, go, nogo, in, out, record, .wmd-record, input[record]) {
+        font-size: 0;
+      }
+      &
+        p:has(card, form, gonogo, go, nogo, in, out, record, .wmd-record, input[record])
+        > :not(in, out) {
+        font-size: var(--markdown-font-size, 14px);
+      }
+      & p > :is(record, .wmd-record) {
+        display: block;
+      }
     }
   }
 
   /* Flow and receipt: inputs with a record attribute show as "Record: value" text, labels hidden */
   &:is(.wmd-flow, .wmd-receipt) {
-    & input[record]:has(+ .wmd-record) { display: none; }
-    & .wmd-record { display: inline; }
-    & label:has(~ input[record]) { display: none; }
+    & input[record]:has(+ .wmd-record) {
+      display: none;
+    }
+    & .wmd-record {
+      display: inline;
+    }
+    & label:has(~ input[record]) {
+      display: none;
+    }
   }
 
   /* Receipt: only records, one per line. The card as written gives an
@@ -305,18 +565,53 @@ body.wmd {
      value is gray italic and the key the text color. */
   &.wmd-receipt {
     & :is(nogo, blockquote),
-    & :not(#wmd-media, #wmd-media *, record, record *, .wmd-record, .wmd-record *, input[record]:not(:has(+ .wmd-record)), :has(record, .wmd-record, input[record])) { display: none; }
-    & :has(record, .wmd-record, input[record]) { font-size: 0; margin: 0; border: 0; padding: 0; }
-    & :is(record, .wmd-record) { display: block; font-size: var(--markdown-font-size, 14px); }
+    &
+      :not(
+        #wmd-media,
+        #wmd-media *,
+        record,
+        record *,
+        .wmd-record,
+        .wmd-record *,
+        input[record]:not(:has(+ .wmd-record)),
+        :has(record, .wmd-record, input[record])
+      ) {
+      display: none;
+    }
+    & :has(record, .wmd-record, input[record]) {
+      font-size: 0;
+      margin: 0;
+      border: 0;
+      padding: 0;
+    }
+    & :is(record, .wmd-record) {
+      display: block;
+      font-size: var(--markdown-font-size, 14px);
+    }
     &:not([data-status]) {
       position: relative;
       &::after {
-        content: "EXAMPLE"; position: absolute; top: 1.2em; right: .5em; pointer-events: none;
-        font: 700 56px/1 system-ui, sans-serif; letter-spacing: .1em; transform: rotate(-10deg);
+        content: "EXAMPLE";
+        position: absolute;
+        top: 1.2em;
+        right: 0.5em;
+        pointer-events: none;
+        font:
+          700 56px / 1 system-ui,
+          sans-serif;
+        letter-spacing: 0.1em;
+        transform: rotate(-10deg);
         color: color-mix(in srgb, var(--ui-accent) 20%, transparent);
       }
-      & :is(record, .wmd-record > span:not(.wmd-key)) { color: GrayText; font-style: italic; }
-      & record::before, & .wmd-key { color: CanvasText; font-style: normal; }
+      & :is(record, .wmd-record > span:not(.wmd-key)) {
+        color: GrayText;
+        font-style: italic;
+      }
+      & record::before,
+      & .wmd-key {
+        color: CanvasText;
+        font-style: normal;
+      }
     }
   }
 
@@ -325,18 +620,48 @@ body.wmd {
   @media print {
     &:is(.wmd-full, .wmd-screen, .wmd-flow, .wmd-receipt) {
       & :is(nogo, blockquote),
-      & :not(record, record *, .wmd-record, .wmd-record *, input[record]:not(:has(+ .wmd-record)), :has(record, .wmd-record, input[record])) { display: none; }
-      & :has(record, .wmd-record, input[record]) { font-size: 0; margin: 0; border: 0; padding: 0; }
-      & :is(record, .wmd-record) { display: block; font-size: var(--markdown-font-size, 14px); }
+      &
+        :not(
+          record,
+          record *,
+          .wmd-record,
+          .wmd-record *,
+          input[record]:not(:has(+ .wmd-record)),
+          :has(record, .wmd-record, input[record])
+        ) {
+        display: none;
+      }
+      & :has(record, .wmd-record, input[record]) {
+        font-size: 0;
+        margin: 0;
+        border: 0;
+        padding: 0;
+      }
+      & :is(record, .wmd-record) {
+        display: block;
+        font-size: var(--markdown-font-size, 14px);
+      }
     }
-    & input[record]:has(+ .wmd-record) { display: none; }
-    & .wmd-record { display: inline; }
-    & label:has(~ input[record]) { display: none; }
+    & input[record]:has(+ .wmd-record) {
+      display: none;
+    }
+    & .wmd-record {
+      display: inline;
+    }
+    & label:has(~ input[record]) {
+      display: none;
+    }
     &.wmd-document {
       font-size: 12pt;
-      & form button { display: none; }
-      & :is(h1, h2, h3) { break-after: avoid; }
-      & :is(form, record) { break-inside: avoid; }
+      & form button {
+        display: none;
+      }
+      & :is(h1, h2, h3) {
+        break-after: avoid;
+      }
+      & :is(form, record) {
+        break-inside: avoid;
+      }
     }
   }
 
@@ -366,7 +691,7 @@ body.wmd {
     & card[agent] blockquote,
     & schema:not(:has(> pre)),
     & .wmd-schema {
-      margin: .5em 0;
+      margin: 0.5em 0;
       padding: 0.7rem var(--r-box-pad);
       background: var(--notice-bg, var(--ui-bg-lighter));
       border: 1px solid var(--wmd-schema-color, var(--wmd-agent-color, var(--ui-magenta)));
@@ -381,5 +706,7 @@ body.wmd {
   }
   /* Code in the bubbles and the schema box is 85% of the prose, the size
      GitHub gives code. */
-  & :is(in, out, schema:not(:has(> pre)), .wmd-schema, .wmd-check) { font-size: calc(.85 * var(--markdown-font-size, 14px)); }
+  & :is(in, out, schema:not(:has(> pre)), .wmd-schema, .wmd-check) {
+    font-size: calc(0.85 * var(--markdown-font-size, 14px));
+  }
 }
